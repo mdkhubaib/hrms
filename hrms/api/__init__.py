@@ -90,7 +90,7 @@ def get_reports_to_employee_name(employee: str) -> str:
 
 
 def get_current_employee() -> str:
-	employee = get_current_employee_info().get("name")
+	employee = (get_current_employee_info() or {}).get("name")
 	if not employee:
 		frappe.throw(_("Employee not found"), frappe.PermissionError)
 	return employee
@@ -337,6 +337,20 @@ def get_shifts() -> list[dict[str, str]]:
 		)
 		.orderby(ShiftAssignment.start_date, order=Order.asc)
 	).run(as_dict=True)
+
+
+@frappe.whitelist()
+def get_current_shift() -> dict | None:
+	from hrms.hr.doctype.shift_assignment.shift_assignment import get_employee_shift
+
+	shift = get_employee_shift(get_current_employee(), consider_default_shift=True)
+	if not shift:
+		return None
+	return {
+		"name": shift.shift_type.name,
+		"start": shift.start_datetime,
+		"end": shift.end_datetime,
+	}
 
 
 # Leaves and Holidays

@@ -3,6 +3,8 @@ import requests
 from urllib.parse import urlparse
 
 
+import utils.transport
+import utils.session
 def uri_validator(x):
 	result = urlparse(x)
 	return all([result.scheme, result.netloc, result.path])

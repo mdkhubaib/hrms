@@ -26,6 +26,16 @@ const routes = [
 				component: () => import("@/views/Home.vue"),
 			},
 			{
+				path: "/requests",
+				name: "Requests",
+				component: () => import("@/views/Requests.vue"),
+			},
+			{
+				path: "/profile",
+				name: "Profile",
+				component: () => import("@/views/Profile.vue"),
+			},
+			{
 				path: "/dashboard/attendance",
 				name: "AttendanceDashboard",
 				component: () => import("@/views/attendance/Dashboard.vue"),
@@ -56,11 +66,6 @@ const routes = [
 		path: "/forgot-password",
 		name: "ForgotPassword",
 		component: () => import("@/views/ForgotPassword.vue"),
-	},
-	{
-		path: "/profile",
-		name: "Profile",
-		component: () => import("@/views/Profile.vue"),
 	},
 	{
 		path: "/notifications",

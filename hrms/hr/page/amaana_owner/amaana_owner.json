@@ -1,0 +1,11 @@
+{
+ "doctype": "Page",
+ "module": "HR",
+ "name": "amaana-owner",
+ "page_name": "amaana-owner",
+ "roles": [
+  {"role": "Amaana Owner"}
+ ],
+ "standard": "Yes",
+ "title": "Amaana Owner Overview"
+}

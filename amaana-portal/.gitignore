@@ -1,0 +1,6 @@
+node_modules/
+.next/
+.env*
+.demo-login.txt
+
+.hr-demo-login.txt

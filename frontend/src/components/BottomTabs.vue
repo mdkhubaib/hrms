@@ -1,7 +1,7 @@
 <template>
 	<ion-tab-bar
 		slot="bottom"
-		class="bg-white shadow-md sm:w-96 py-2 pb-2 standalone:pb-safe-bottom"
+		class="bg-white shadow-md py-2 pb-2 standalone:pb-safe-bottom"
 	>
 		<ion-tab-button
 			v-for="item in tabItems"
@@ -15,7 +15,8 @@
 					: 'text-gray-600 font-normal',
 			]"
 		>
-			<component :is="item.icon" class="h-5 w-5" />
+			<component v-if="item.icon" :is="item.icon" class="h-5 w-5" />
+			<FeatherIcon v-else name="user" class="h-5 w-5" />
 			<div>{{ item.title }}</div>
 		</ion-tab-button>
 	</ion-tab-bar>
@@ -24,11 +25,11 @@
 <script setup>
 import { useRoute } from "vue-router"
 
-import { IonTabBar, IonTabButton, IonLabel } from "@ionic/vue"
+import { IonTabBar, IonTabButton } from "@ionic/vue"
 
 import HomeIcon from "@/components/icons/HomeIcon.vue"
 import LeaveIcon from "@/components/icons/LeaveIcon.vue"
-import ExpenseIcon from "@/components/icons/ExpenseIcon.vue"
+import { FeatherIcon } from "frappe-ui"
 import SalaryIcon from "@/components/icons/SalaryIcon.vue"
 import AttendanceIcon from "@/components/icons/AttendanceIcon.vue"
 import { inject } from "vue"
@@ -50,18 +51,14 @@ const tabItems = [
 	},
 	{
 		icon: LeaveIcon,
-		title: __("Leaves"),
-		route: "/dashboard/leaves",
-	},
-	{
-		icon: ExpenseIcon,
-		title: __("Expenses"),
-		route: "/dashboard/expense-claims",
+		title: __("Requests"),
+		route: "/requests",
 	},
 	{
 		icon: SalaryIcon,
-		title: __("Salary"),
+		title: __("Payslips"),
 		route: "/dashboard/salary-slips",
 	},
+	{ title: __("Profile"), route: "/profile" },
 ]
 </script>

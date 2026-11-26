@@ -1,11 +1,15 @@
 <template>
-	<div class="flex flex-col bg-white rounded w-full py-6 px-4 border-none">
-		<h2 class="text-lg font-bold text-gray-900">
+	<div class="amaana-home-banner flex flex-col w-full">
+		<h2 class="text-lg font-bold text-white">
 			{{ __("Hey, {0} 👋", [employee?.data?.first_name]) }}
 		</h2>
 
+		<p v-if="shift.data" class="mt-2 text-sm text-white">
+			{{ shift.data.name }} · {{ dayjs(shift.data.start).format("D MMM, HH:mm") }}–{{ dayjs(shift.data.end).format("D MMM, HH:mm") }}
+		</p>
+
 		<template v-if="settings.data?.allow_employee_checkin_from_mobile_app">
-			<div class="font-medium text-sm text-gray-500 mt-1.5" v-if="lastLog?.time">
+			<div class="font-medium text-sm text-white mt-1.5" v-if="lastLog?.time">
 				<span>{{ __("Last {0} was at {1}", [__(lastLogType), formatTimestamp(lastLog.time)]) }}</span>
 				<span class="whitespace-pre"> &middot; </span>
 				<router-link :to="{ name: 'EmployeeCheckinListView' }" v-slot="{ navigate }">
@@ -13,7 +17,8 @@
 				</router-link>
 			</div>
 			<Button
-				class="mt-4 mb-1 drop-shadow-sm py-5 text-base"
+				variant="solid"
+				class="mt-4 mb-1 amaana-primary py-5 text-base"
 				id="open-checkin-modal"
 				:loading="checkins.list.loading"
 				@click="handleEmployeeCheckin"
@@ -28,7 +33,7 @@
 			</Button>
 		</template>
 
-		<div v-else class="font-medium text-sm text-gray-500 mt-1.5">
+		<div v-else class="font-medium text-sm text-white mt-1.5">
 			{{ dayjs().format("ddd, D MMMM, YYYY") }}
 		</div>
 	</div>
@@ -51,26 +56,13 @@
 			</div>
 
 			<template v-if="settings.data?.allow_geolocation_tracking">
-				<span v-if="locationStatus" class="font-medium text-gray-500 text-sm">
+				<span v-if="locationStatus" aria-live="polite" class="font-medium text-gray-500 text-sm">
 					{{ locationStatus }}
 				</span>
 
-				<div class="rounded border-4 translate-z-0 block overflow-hidden w-full h-170">
-					<iframe
-						width="100%"
-						height="170"
-						frameborder="0"
-						scrolling="no"
-						marginheight="0"
-						marginwidth="0"
-						style="border: 0"
-						:src="`https://maps.google.com/maps?q=${latitude},${longitude}&hl=en&z=15&amp;output=embed`"
-					>
-					</iframe>
-				</div>
 			</template>
 
-			<Button :loading="checkins.insert.loading" variant="solid" class="w-full py-5 text-sm disabled:bg-gray-700" @click="submitLog(nextAction.action)">
+			<Button :disabled="settings.data?.allow_geolocation_tracking && !hasLocation" :loading="checkins.insert.loading" variant="solid" class="w-full py-5 text-sm disabled:bg-gray-700" @click="submitLog(nextAction.action)">
 				{{ __("Confirm {0}", [nextAction.label]) }}
 			</Button>
 		</div>
@@ -78,7 +70,7 @@
 </template>
 
 <script setup>
-import { createListResource, toast, FeatherIcon } from "frappe-ui"
+import { createListResource, createResource, toast, FeatherIcon } from "frappe-ui"
 import { computed, inject, ref, onMounted, onBeforeUnmount } from "vue"
 import { IonModal, modalController } from "@ionic/vue"
 
@@ -95,6 +87,9 @@ const checkinTimestamp = ref(null)
 const latitude = ref(0)
 const longitude = ref(0)
 const locationStatus = ref("")
+const shift = createResource({ url: "hrms.api.get_current_shift", auto: true })
+const hasLocation = ref(false)
+let locationRequest = 0
 
 const checkins = createListResource({
 	doctype: DOCTYPE,
@@ -124,24 +119,29 @@ const nextAction = computed(() => {
 function handleLocationSuccess(position) {
 	latitude.value = position.coords.latitude
 	longitude.value = position.coords.longitude
+	hasLocation.value = true
 
-	locationStatus.value = [
-		__("Latitude: {0}°", [Number(latitude.value).toFixed(5)]),
-		__("Longitude: {0}°", [Number(longitude.value).toFixed(5)]),
-	].join(", ")
+	locationStatus.value = __("Location captured")
 }
 
 function handleLocationError(error) {
-	locationStatus.value = __("Unable to retrieve your location")
-	if (error) locationStatus.value += `: ERROR(${error.code}): ${error.message}`
+	locationStatus.value = error?.code === 1
+		? __("Allow location access in your browser, then reopen check-in.")
+		: __("Could not find your location. Reopen check-in to try again.")
 }
 
 const fetchLocation = () => {
+	const request = ++locationRequest
+	hasLocation.value = false
 	if (!navigator.geolocation) {
 		locationStatus.value = __("Geolocation is not supported by your current browser")
 	} else {
 		locationStatus.value = __("Locating...")
-		navigator.geolocation.getCurrentPosition(handleLocationSuccess, handleLocationError)
+		navigator.geolocation.getCurrentPosition(
+			(position) => { if (request === locationRequest) handleLocationSuccess(position) },
+			(error) => { if (request === locationRequest) handleLocationError(error) },
+			{ timeout: 15000 },
+		)
 	}
 }
 

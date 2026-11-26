@@ -1,0 +1,229 @@
+/* Amaanaa Logistics Custom Desk Theme */
+:root {
+  --primary-color: #f26a21;
+  --primary: #f26a21;
+  --primary-hover: #e05912;
+  --primary-light: #fef1eb;
+  --primary-contrast: #ffffff;
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --warning-color: #f59e0b;
+  --info-color: #3b82f6;
+  --bg-color: #fafafb;
+  --card-bg: #ffffff;
+  --border-radius: 14px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Inter", "Segoe UI", Roboto, sans-serif !important;
+  background-color: #fafafb !important;
+}
+
+.navbar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #eef0f4 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+}
+
+.navbar-brand .app-logo, .navbar-brand svg {
+  display: none !important;
+}
+
+.navbar-brand::after {
+  content: "Amaanaa Logistics";
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.3px;
+  color: #111827;
+  background: linear-gradient(135deg, #111827 60%, #f26a21 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  padding-left: 2px;
+}
+
+.desk-sidebar .sidebar-item {
+  border-radius: 10px !important;
+  margin: 2px 8px !important;
+  transition: all 0.15s ease-in-out !important;
+}
+
+.desk-sidebar .sidebar-item:hover {
+  background-color: #fef1eb !important;
+  color: #f26a21 !important;
+}
+
+.desk-sidebar .sidebar-item.selected,
+.desk-sidebar .sidebar-item.active {
+  background: linear-gradient(135deg, #f26a21 0%, #fa7f3d 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 10px rgba(242, 106, 33, 0.25) !important;
+}
+
+.desk-sidebar .sidebar-item.selected svg,
+.desk-sidebar .sidebar-item.active svg {
+  stroke: #ffffff !important;
+}
+
+.btn-primary {
+  background-color: #f26a21 !important;
+  border-color: #f26a21 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 6px rgba(242, 106, 33, 0.25) !important;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #e05912 !important;
+  border-color: #e05912 !important;
+}
+
+.widget, .dashboard-widget-box, .card, .number-card-widget {
+  background: #ffffff !important;
+  border: 1px solid #edf0f5 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+}
+
+.form-control, .input-with-feedback {
+  border-radius: 10px !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+.form-control:focus {
+  border-color: #f26a21 !important;
+  box-shadow: 0 0 0 3px rgba(242, 106, 33, 0.15) !important;
+}
+
+.page-login .page-card-head .app-logo {
+  display: none !important;
+}
+
+.page-login .page-card-head::before {
+  content: "Amaanaa Logistics";
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #f26a21;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.page-login .page-card-head::after {
+  content: "Workforce & Logistics Portal";
+  display: block;
+  font-size: 0.9rem;
+  color: #6b7280;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.dropdown-help, footer .built-using-frappe {
+  display: none !important;
+}
+
+/* Dashboard Page Extra Components */
+.amaanaa-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #edf0f5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 1.25rem 1rem;
+    border: 1px solid #edf0f5;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    text-align: center;
+    transition: transform 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #6b7280;
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #111827;
+}
+
+.stat-total { border-top: 4px solid #f26a21; }
+.stat-present { border-top: 4px solid #10b981; }
+.stat-absent { border-top: 4px solid #ef4444; }
+.stat-late { border-top: 4px solid #f59e0b; }
+.stat-leave { border-top: 4px solid #3b82f6; }
+.stat-pending { border-top: 4px solid #9ca3af; }
+
+.timeline-row {
+    border-radius: 12px;
+    border: 1px solid #f3f4f6;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.timeline-row:hover, .timeline-row.active-row {
+    background-color: #fef8f4;
+    border-color: #fbd3be;
+}
+
+.emp-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.emp-avatar-placeholder {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fef1eb;
+    color: #f26a21;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.emp-avatar-lg, .emp-avatar-placeholder-lg {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+
+.emp-avatar-placeholder-lg {
+    background: #fef1eb;
+    color: #f26a21;
+    font-size: 1.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.badge-present { background: #ecfdf5; color: #059669; }
+.badge-absent { background: #fef2f2; color: #dc2626; }
+.badge-leave { background: #eff6ff; color: #2563eb; }
+.badge-pending { background: #f3f4f6; color: #6b7280; }
