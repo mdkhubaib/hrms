@@ -100,7 +100,8 @@ jinja = {
 # Installation
 # ------------
 
-# before_install = "hrms.install.before_install"
+before_install = "hrms.hr.page.amaana_owner.amaana_owner.setup_role"
+before_migrate = "hrms.hr.page.amaana_owner.amaana_owner.setup_role"
 after_install = "hrms.install.after_install"
 after_migrate = "hrms.setup.update_select_perm_after_install"
 
@@ -148,13 +149,16 @@ before_app_uninstall = "hrms.setup.before_app_uninstall"
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+permission_query_conditions = {
+	"Attendance": "hrms.amaana_permissions.attendance_query",
+	"Employee Checkin": "hrms.amaana_permissions.checkin_query",
+	"Salary Slip": "hrms.amaana_permissions.salary_slip_query",
+}
+has_permission = {
+	"Attendance": "hrms.amaana_permissions.has_self_service_permission",
+	"Employee Checkin": "hrms.amaana_permissions.has_self_service_permission",
+	"Salary Slip": "hrms.amaana_permissions.has_self_service_permission",
+}
 
 # DocType Class
 # ---------------

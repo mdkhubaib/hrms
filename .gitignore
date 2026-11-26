@@ -12,7 +12,6 @@ dist/
 __pycache__/
 
 # build/
-.vscode
 .vs
 node_modules
 *debug.log
@@ -21,3 +20,12 @@ hrms/public/frontend
 hrms/www/hrms.html
 hrms/public/roster
 hrms/www/roster.html
+
+# Local Private Secrets & Runbooks (never commit to git)
+LOCAL_RUNBOOK.md
+LOCAL_CREDENTIALS.md
+*.local-runbook.md
+.demo-login.txt
+.hr-demo-login.txt
+.employee-demo-login.txt
+config.bat

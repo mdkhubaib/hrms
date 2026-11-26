@@ -1,0 +1,26 @@
+{
+ "content": null,
+ "creation": "2026-11-20 03:30:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-11-20 03:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Amaanaa Logistics Theme",
+ "name": "hr-attendance-dashboard",
+ "owner": "Administrator",
+ "page_name": "hr-attendance-dashboard",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "HR User"
+  }
+ ],
+ "standard": "Yes",
+ "title": "Attendance Live Dashboard"
+}

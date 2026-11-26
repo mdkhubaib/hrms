@@ -1,0 +1,13 @@
+{
+ "doctype": "Page",
+ "module": "HR",
+ "name": "amaana-attendance",
+ "page_name": "amaana-attendance",
+ "roles": [
+  {"role": "HR User"},
+  {"role": "HR Manager"},
+  {"role": "System Manager"}
+ ],
+ "standard": "Yes",
+ "title": "Amaana Attendance"
+}
